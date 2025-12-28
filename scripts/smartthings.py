@@ -152,13 +152,14 @@ class SmartThingsAPI:
             
             if response.status_code == 429:
                 console.print("[red]Rate limit exceeded. Wait a few minutes.[/red]")
-                return {}
+                # Raise so caller knows
+                response.raise_for_status()
             
             response.raise_for_status()
             return response.json() if response.text else {}
         except requests.exceptions.RequestException as e:
             console.print(f"[red]API Error: {e}[/red]")
-            return {}
+            raise e
     
     def get_locations(self) -> list:
         """Get all locations (homes) in your account."""
@@ -228,6 +229,26 @@ class SmartThingsAPI:
         """Set TV input source (HDMI1, HDMI2, etc.)."""
         return self.execute_command(device_id, "mediaInputSource", "setInputSource", [input_source])
     
+    def tv_play(self, device_id: str):
+        """Play media."""
+        return self.execute_command(device_id, "mediaPlayback", "play")
+
+    def tv_pause(self, device_id: str):
+        """Pause media."""
+        return self.execute_command(device_id, "mediaPlayback", "pause")
+
+    def tv_stop(self, device_id: str):
+        """Stop media."""
+        return self.execute_command(device_id, "mediaPlayback", "stop")
+    
+    def tv_channel_up(self, device_id: str):
+        """Channel Up."""
+        return self.execute_command(device_id, "tvChannel", "channelUp")
+
+    def tv_channel_down(self, device_id: str):
+        """Channel Down."""
+        return self.execute_command(device_id, "tvChannel", "channelDown")
+    
     # AC-specific commands
     def ac_power_on(self, device_id: str):
         """Turn AC on."""
@@ -272,6 +293,23 @@ class SmartThingsAPI:
             "setFanOscillationMode",
             [mode]
         )
+
+    def ac_set_lighting(self, device_id: str, mode: str):
+        """Set AC lighting (on/off)."""
+        return self.execute_command(device_id, "samsungce.airConditionerLighting", "setLighting", [mode])
+
+    def ac_set_beep(self, device_id: str, mode: str):
+        """Set AC beep (on/off)."""
+        return self.execute_command(device_id, "samsungce.airConditionerBeep", "setBeep", [mode])
+
+    def ac_set_auto_clean(self, device_id: str, mode: str):
+        """Set AC auto clean (on/off)."""
+        return self.execute_command(device_id, "custom.autoCleaningMode", "setAutoCleaningMode", [mode])
+
+    def ac_set_spi_mode(self, device_id: str, mode: str):
+        """Set AC SPI mode (on/off)."""
+        return self.execute_command(device_id, "custom.spiMode", "setSpiMode", [mode])
+
 
 
 def setup_token():
