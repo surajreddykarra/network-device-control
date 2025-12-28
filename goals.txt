@@ -1,0 +1,36 @@
+we want to explore the IoT devices on my network. see if there any open ports.
+how to connect to them (by getting a token, and authorizing) and control the devices..
+
+primary devices are my samsung smart tv and samsung smart AC
+there are a couple of BLE bulbs too I guess
+
+(tv details):
+also, I found this in TV if anythings helpful. 
+
+Product Information
+- Model Code: [REDACTED]
+- Serial Number: [REDACTED]
+- TVkey Device ID: [REDACTED]
+- Software Version: [REDACTED]
+- Status Code: [REDACTED]
+- Sub-micom Version: [REDACTED]
+- e-Manual Version: [REDACTED]
+- Wired MAC Address: [REDACTED]
+- Wireless MAC Address: [REDACTED - Add to .env as TV_MAC]
+- Bluetooth Address: [REDACTED]
+- Smart Control Bluetooth MAC Address: [REDACTED]
+- Smart Control Battery Status: Medium
+- Number of mobiles with Ambient Auto on: 0
+
+this post from Andrej Karpathy is my inspiration: (pasting content below)
+https://x.com/karpathy/status/2005067301511630926
+
+I was inspired by this so I wanted to see if Claude Code can get into my Lutron home automation system.
+
+it found my Lutron controllers on the local wifi network
+checked for open ports, connected, got some metadata and identified the devices and their firmware
+searched the internet, found the pdf for my system
+instructed me on what button to press to pair and get the certificates
+it connected to the system and found all the home devices (lights, shades, HVAC temperature control, motion sensors etc.)
+it turned on and off my kitchen lights to check that things are working (lol!)
+I am now vibe coding the home automation master command center, the potential is 🔥.And I'm throwing away the crappy, janky, slow Lutron iOS app I've been using so far. Insanely fun :D :D

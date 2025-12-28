@@ -1,0 +1,20 @@
+# Network discovery and scanning
+scapy>=2.5.0
+python-nmap>=0.7.1
+netifaces>=0.11.0
+zeroconf>=0.131.0
+
+# Samsung TV WebSocket API
+websocket-client>=1.7.0
+wakeonlan>=3.1.0
+
+# BLE scanning
+bleak>=0.21.1
+
+# SmartThings Cloud API
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# Utilities
+rich>=13.7.0
+python-dotenv>=1.0.0
